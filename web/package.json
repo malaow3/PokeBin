@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
     "@pkmn/img": "^0.2.41",

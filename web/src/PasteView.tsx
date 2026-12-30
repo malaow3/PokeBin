@@ -310,8 +310,19 @@ const PasteView = () => {
         updateThemeColor(sett().darkMode);
     }
 
+    function updateRootOverflow(singleColumn: boolean) {
+        const root = document.getElementById("root");
+        if (root) {
+            root.style.overflowY =
+                !singleColumn && root.clientHeight <= window.innerHeight
+                    ? "hidden"
+                    : "";
+        }
+    }
+
     createEffect(() => {
         darkModeToggle();
+        updateRootOverflow(sett().singleColumn);
     });
 
     onMount(async () => {
@@ -367,12 +378,7 @@ const PasteView = () => {
         window.addEventListener("keydown", handleKeyDown);
         onCleanup(() => window.removeEventListener("keydown", handleKeyDown));
 
-        const root = document.getElementById("root");
-        if (root) {
-            if (root.clientHeight <= window.innerHeight) {
-                root.style.overflowY = "hidden";
-            }
-        }
+        updateRootOverflow(sett().singleColumn);
 
         const paste_value = paste();
         if (paste_value !== null) {
