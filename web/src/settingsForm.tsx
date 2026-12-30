@@ -71,6 +71,24 @@ export function SettingsForm(props: SettingsFormProps) {
                 />
             </div>
             <div class="flex flex-row items-center gap-4">
+                <label
+                    for="singleColumn"
+                    class="font-medium cursor-pointer w-60"
+                >
+                    Single column mode
+                </label>
+                <input
+                    id="singleColumn"
+                    name="singleColumn"
+                    type="checkbox"
+                    class="align-middle"
+                    checked={props.settings.singleColumn}
+                    onChange={(e) =>
+                        props.onChange('singleColumn', e.target.checked)
+                    }
+                />
+            </div>
+            <div class="flex flex-row items-center gap-4">
                 <label for="lastViewed" class="font-medium cursor-pointer w-60">
                     Last viewed pastes count
                 </label>

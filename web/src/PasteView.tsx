@@ -367,13 +367,6 @@ const PasteView = () => {
         window.addEventListener("keydown", handleKeyDown);
         onCleanup(() => window.removeEventListener("keydown", handleKeyDown));
 
-        const root = document.getElementById("root");
-        if (root) {
-            if (root.clientHeight <= window.innerHeight) {
-                root.style.overflowY = "hidden";
-            }
-        }
-
         const paste_value = paste();
         if (paste_value !== null) {
             SavePasteToLastVisited(sett, setSett, paste_value);

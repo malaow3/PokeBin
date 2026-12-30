@@ -361,7 +361,11 @@ export default function PasteViewNew(props: Props) {
                             </div>
                         </div>
                     </div>
-                    <div class="main">
+                    <div
+                        class={
+                            sett().singleColumn ? "main single-column" : "main"
+                        }
+                    >
                         <For each={currentPaste().pokemon}>
                             {(pokemon) => {
                                 const stats: string[] = pokemon.evs.map((x) =>

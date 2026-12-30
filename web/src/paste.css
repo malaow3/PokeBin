@@ -80,6 +80,11 @@ p {
 	z-index: 1;
 }
 
+.main.single-column {
+	flex-direction: column;
+	flex-wrap: nowrap;
+}
+
 .side-content {
 	width: 100%;
 	display: flex;
@@ -130,6 +135,19 @@ article > .paste {
 	white-space: pre-wrap;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
+}
+
+.main.single-column > article {
+	flex: 0 0 auto;
+	max-width: 100%;
+	width: 100%;
+}
+
+.main.single-column > article > .paste {
+	flex: 1 1 auto;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: 100%;
 }
 
 /* =========================
@@ -621,6 +639,9 @@ body.light .stat-spe {
 		white-space: pre-wrap;
 		word-wrap: break-word;
 		overflow-wrap: break-word;
+	}
+	.main.single-column > article > .paste {
+		width: 100% !important;
 	}
 	.img-pokemon {
 		width: auto !important;

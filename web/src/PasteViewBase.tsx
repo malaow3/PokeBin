@@ -349,7 +349,11 @@ export default function PasteViewBase(props: Props) {
                             </div>
                         </div>
                     </div>
-                    <div class="main">
+                    <div
+                        class={
+                            sett().singleColumn ? "main single-column" : "main"
+                        }
+                    >
                         <For each={currentPaste().pokemon}>
                             {(pokemon) => {
                                 return (

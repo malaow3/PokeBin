@@ -5,6 +5,7 @@ export type Settings = {
     twoDImages: boolean;
     darkMode: boolean;
     newFormat: boolean;
+    singleColumn: boolean;
     lastViewedCount: number;
     lastViewedPacked: string;
 };
@@ -34,6 +35,12 @@ export function initSettings() {
         newFormat = JSON.parse(newFormatString);
     }
 
+    const singleColumnString = localStorage.getItem('singleColumn');
+    let singleColumn = false;
+    if (singleColumnString !== null) {
+        singleColumn = JSON.parse(singleColumnString);
+    }
+
     const lastViewedCountString = localStorage.getItem('lastViewedCount');
     let lastViewedCount = 20;
     if (lastViewedCountString !== null) {
@@ -51,6 +58,7 @@ export function initSettings() {
         twoDImages: twoDImages,
         darkMode: darkMode,
         newFormat: newFormat,
+        singleColumn: singleColumn,
         lastViewedCount: lastViewedCount,
         lastViewedPacked: lastViewedPacked,
     };
