@@ -145,7 +145,9 @@ article > .paste {
 
 .main.single-column > article > .paste {
 	flex: 1 1 auto;
-	width: auto;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: 100%;
 }
 
 /* =========================
@@ -637,6 +639,9 @@ body.light .stat-spe {
 		white-space: pre-wrap;
 		word-wrap: break-word;
 		overflow-wrap: break-word;
+	}
+	.main.single-column > article > .paste {
+		width: 100% !important;
 	}
 	.img-pokemon {
 		width: auto !important;

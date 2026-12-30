@@ -310,19 +310,28 @@ const PasteView = () => {
         updateThemeColor(sett().darkMode);
     }
 
-    function updateRootOverflow(singleColumn: boolean) {
+    function updateRootOverflow() {
         const root = document.getElementById("root");
-        if (root) {
-            root.style.overflowY =
-                !singleColumn && root.clientHeight <= window.innerHeight
-                    ? "hidden"
-                    : "";
+        if (!root) return;
+        if (!paste()) {
+            root.style.overflowY = "";
+            return;
         }
+        root.style.overflowY =
+            Math.ceil(root.getBoundingClientRect().height) <= window.innerHeight
+                ? "hidden"
+                : "";
     }
 
     createEffect(() => {
         darkModeToggle();
-        updateRootOverflow(sett().singleColumn);
+    });
+
+    createEffect(() => {
+        paste();
+        sett();
+        const frame = requestAnimationFrame(updateRootOverflow);
+        onCleanup(() => cancelAnimationFrame(frame));
     });
 
     onMount(async () => {
@@ -363,11 +372,24 @@ const PasteView = () => {
 
         darkModeToggle();
 
-        window.addEventListener("resize", updateWidths);
+        const handleResize = () => {
+            updateWidths();
+            updateRootOverflow();
+        };
+        window.addEventListener("resize", handleResize);
         updateWidths();
 
+        const root = document.getElementById("root");
+        const rootObserver = root
+            ? new ResizeObserver(() => updateRootOverflow())
+            : null;
+        if (root && rootObserver) {
+            rootObserver.observe(root);
+        }
+
         onCleanup(() => {
-            window.removeEventListener("resize", updateWidths);
+            window.removeEventListener("resize", handleResize);
+            rootObserver?.disconnect();
         });
 
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -377,8 +399,6 @@ const PasteView = () => {
         };
         window.addEventListener("keydown", handleKeyDown);
         onCleanup(() => window.removeEventListener("keydown", handleKeyDown));
-
-        updateRootOverflow(sett().singleColumn);
 
         const paste_value = paste();
         if (paste_value !== null) {

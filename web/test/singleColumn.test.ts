@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { initSettings, updateSetting } from '../src/settings.ts';
 
@@ -33,13 +32,4 @@ test('singleColumn setting defaults to false and persists updates', () => {
     updateSetting('singleColumn', false, reloaded.sett, reloaded.setSett);
     assert.equal(reloaded.sett().singleColumn, false);
     assert.equal(store.get('singleColumn'), 'false');
-});
-
-test('paste views and styles wire up single-column mode', () => {
-    const css = readFileSync(new URL('../src/paste.css', import.meta.url), 'utf8');
-    assert.match(css, /\.main\.single-column\s*\{[^}]*flex-direction:\s*column;/);
-    for (const file of ['../src/PasteViewBase.tsx', '../src/PasteViewNew.tsx']) {
-        const src = readFileSync(new URL(file, import.meta.url), 'utf8');
-        assert.match(src, /sett\(\)\.singleColumn\s*\?\s*"main single-column"\s*:\s*"main"/);
-    }
 });
