@@ -310,28 +310,8 @@ const PasteView = () => {
         updateThemeColor(sett().darkMode);
     }
 
-    function updateRootOverflow() {
-        const root = document.getElementById("root");
-        if (!root) return;
-        if (!paste()) {
-            root.style.overflowY = "";
-            return;
-        }
-        root.style.overflowY =
-            Math.ceil(root.getBoundingClientRect().height) <= window.innerHeight
-                ? "hidden"
-                : "";
-    }
-
     createEffect(() => {
         darkModeToggle();
-    });
-
-    createEffect(() => {
-        paste();
-        sett();
-        const frame = requestAnimationFrame(updateRootOverflow);
-        onCleanup(() => cancelAnimationFrame(frame));
     });
 
     onMount(async () => {
@@ -372,24 +352,11 @@ const PasteView = () => {
 
         darkModeToggle();
 
-        const handleResize = () => {
-            updateWidths();
-            updateRootOverflow();
-        };
-        window.addEventListener("resize", handleResize);
+        window.addEventListener("resize", updateWidths);
         updateWidths();
 
-        const root = document.getElementById("root");
-        const rootObserver = root
-            ? new ResizeObserver(() => updateRootOverflow())
-            : null;
-        if (root && rootObserver) {
-            rootObserver.observe(root);
-        }
-
         onCleanup(() => {
-            window.removeEventListener("resize", handleResize);
-            rootObserver?.disconnect();
+            window.removeEventListener("resize", updateWidths);
         });
 
         const handleKeyDown = (e: KeyboardEvent) => {
