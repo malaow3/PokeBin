@@ -35,13 +35,13 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^6.4.2
-        version: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)
+        version: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)
       vite-plugin-html:
         specifier: ^3.2.2
-        version: 3.2.2(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1))
+        version: 3.2.2(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4))
       vite-plugin-solid:
         specifier: ^2.11.12
-        version: 2.11.12(solid-js@1.9.12)(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1))
+        version: 2.11.12(solid-js@1.9.12)(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4))
 
 packages:
 
@@ -1319,8 +1319,8 @@ packages:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
 
-  terser@5.47.1:
-    resolution: {integrity: sha512-tPbLXTI6ohPASb/1YViL428oEHu6/qv1OxqYnfaonVCFHqx4+wCd95pHrQWsL5X4pl90CTyW9piSAsS2L0VoMw==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2196,7 +2196,7 @@ snapshots:
       he: 1.2.0
       param-case: 3.0.4
       relateurl: 0.2.7
-      terser: 5.47.1
+      terser: 5.51.4
 
   is-extglob@2.1.1: {}
 
@@ -2451,7 +2451,7 @@ snapshots:
 
   tapable@2.3.3: {}
 
-  terser@5.47.1:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.16.0
@@ -2479,7 +2479,7 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  vite-plugin-html@3.2.2(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)):
+  vite-plugin-html@3.2.2(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)):
     dependencies:
       '@rollup/pluginutils': 4.2.1
       colorette: 2.0.20
@@ -2493,9 +2493,9 @@ snapshots:
       html-minifier-terser: 6.1.0
       node-html-parser: 5.4.2
       pathe: 0.2.0
-      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)
+      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)
 
-  vite-plugin-solid@2.11.12(solid-js@1.9.12)(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)):
+  vite-plugin-solid@2.11.12(solid-js@1.9.12)(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)):
     dependencies:
       '@babel/core': 7.29.0
       '@types/babel__core': 7.20.5
@@ -2503,12 +2503,12 @@ snapshots:
       merge-anything: 5.1.7
       solid-js: 1.9.12
       solid-refresh: 0.6.3(solid-js@1.9.12)
-      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)
-      vitefu: 1.1.3(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1))
+      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)
+      vitefu: 1.1.3(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4))
     transitivePeerDependencies:
       - supports-color
 
-  vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1):
+  vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.4)
@@ -2520,10 +2520,10 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.32.0
-      terser: 5.47.1
+      terser: 5.51.4
 
-  vitefu@1.1.3(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)):
+  vitefu@1.1.3(vite@6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)):
     optionalDependencies:
-      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)
+      vite: 6.4.2(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.51.4)
 
   yallist@3.1.1: {}
