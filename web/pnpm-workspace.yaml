@@ -1,2 +1,12 @@
+allowBuilds:
+  esbuild: set this to true or false
+
 onlyBuiltDependencies:
   - esbuild
+
+# babel-plugin-jsx-dom-expressions (via vite-plugin-solid) pins parse5 7.x,
+# whose patched release is 8.1.1+ (GHSA-wp8c-jm64-5g84), so force the major.
+# Verified against vite build and node tests. Mirrored under pnpm.overrides
+# in package.json for pnpm 10, which does not read overrides from here.
+overrides:
+  parse5: ^8.1.1

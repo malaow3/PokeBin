@@ -9,18 +9,17 @@
   },
   "dependencies": {
     "@pkmn/img": "^0.2.41",
-    "seroval": "^1.5.4",
-    "solid-js": "^1.9.12"
+    "seroval": "^1.9.12",
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.0",
-    "esbuild": "^0.27.7",
-    "oxlint": "^1.63.0",
-    "tailwindcss": "^4.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.100.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vite": "^6.4.2",
-    "vite-plugin-html": "^3.2.2",
-    "vite-plugin-solid": "^2.11.12"
+    "vite": "^6.4.6",
+    "vite-plugin-solid": "^2.11.17"
   },
   "overrides": {
     "esbuild": ">=0.25.0",
@@ -29,6 +28,9 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "parse5": "^8.1.1"
+    }
   }
 }
